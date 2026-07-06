@@ -149,7 +149,7 @@ def build(records, mapping_path):
             "scope": "농산(청과) 한정",
         },
         "meal": meal,
-        "outOfScope": ["돼지고기(축산)", "된장·간장(가공)", "쌀·기장(양곡)"],
+        "outOfScope": ["돼지고기(축산)", "된장·간장(가공)", "쌀·기장(양곡)", "고춧가루(양념·건조)"],
         "ingredients": ingredients,
         "weeklyCostSeries": series,
         "substitutions": subs,

@@ -19,20 +19,32 @@ def kg_price(records, grade_pref="특"):
     """
     품목·품종별 kg당 대표가 = 거래량 가중평균.
     등급: '특(1등)' 우선(실측 82%), 없으면 전등급. (설계서 §4)
-    반환: {(item,variety): price_per_kg}
+    이상치: 행별 kg단가에 ±3×IQR 윈저라이징 — 비중량 단위(단·속) 혼입/오타
+    거래가 대표가를 오염시키는 것을 방지(설계서 §4). 반환: price_per_kg 또는 None
     """
     # 등급 우선 필터
     pref = [r for r in records if grade_pref in r["grade"]]
     use = pref if pref else records
-    num=den=0.0
+    rows = []  # (kg단가, kg거래량, 수량)
     for r in use:
         w = parse_unit_kg(r["unit"])
-        if w is None: continue
+        if w is None or w <= 0: continue
         try: q=float(r["qty"]); p=float(r["price"])
         except: continue
         if q<=0 or p<=0: continue
-        num += p*q; den += w*q
-    return (num/den) if den>0 else None
+        rows.append((p / w, w * q, q))  # p는 단위당가 → p/w = kg단가
+    if not rows: return None
+    # ±3×IQR 윈저라이징(이상치 절사)
+    kgp = sorted(x[0] for x in rows)
+    n = len(kgp)
+    if n >= 4:
+        q1 = kgp[n // 4]; q3 = kgp[(3 * n) // 4]
+        iqr = q3 - q1
+        lo, hi = q1 - 3 * iqr, q3 + 3 * iqr
+        rows = [x for x in rows if lo <= x[0] <= hi] or rows
+    num = sum(kp * kv for kp, kv, _ in rows)  # Σ(kg단가 × kg거래량)
+    den = sum(kv for _, kv, _ in rows)
+    return (num / den) if den > 0 else None
 
 def item_prices(records):
     """품목 단위 kg당 대표가 (품종 통합, 거래량 가중). 백테스트 기본 단위."""
