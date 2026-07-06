@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "source": "mock",
+    "note": "프로토타입 목업. analysis/build_seed.py 로 실측 백테스트 산출물로 교체.",
+    "scope": "농산(청과) 한정"
+  },
+  "meal": {
+    "school": "서울 ○○중학교",
+    "week": "2026년 6월 4주차",
+    "date": "2026-06-22 ~ 06-26",
+    "menu": [
+      { "role": "밥", "name": "기장밥" },
+      { "role": "국", "name": "배추된장국" },
+      { "role": "주찬", "name": "감자돈육조림" },
+      { "role": "부찬", "name": "애호박볶음" },
+      { "role": "김치", "name": "배추김치" }
+    ]
+  },
+  "outOfScope": ["돼지고기(축산)", "된장·간장(가공)", "쌀·기장(양곡)"],
+  "ingredients": [
+    { "name": "배추", "item": "배추 · 특", "usedIn": "배추김치·배추된장국", "grams": 72, "waste": 0.08, "price": 1850, "prevWeek": 1380, "lastYear": 1200, "locked": true },
+    { "name": "감자", "item": "감자 · 수미", "usedIn": "감자돈육조림", "grams": 90, "waste": 0.07, "price": 2100, "prevWeek": 2050, "lastYear": 1700, "locked": true },
+    { "name": "애호박", "item": "호박 · 애호박", "usedIn": "애호박볶음", "grams": 45, "waste": 0.04, "price": 2600, "prevWeek": 2380, "lastYear": 1950, "locked": false },
+    { "name": "양파", "item": "양파 · 특", "usedIn": "감자돈육조림", "grams": 40, "waste": 0.06, "price": 1300, "prevWeek": 1280, "lastYear": 1150, "locked": false },
+    { "name": "대파", "item": "대파 · 특", "usedIn": "배추된장국·조림", "grams": 12, "waste": 0.05, "price": 4200, "prevWeek": 3050, "lastYear": 2800, "locked": false },
+    { "name": "무", "item": "무 · 특", "usedIn": "배추김치", "grams": 25, "waste": 0.1, "price": 1100, "prevWeek": 1050, "lastYear": 980, "locked": false },
+    { "name": "고춧가루", "item": "건고추(분말)", "usedIn": "배추김치", "grams": 6, "waste": 0, "price": 12000, "prevWeek": 11800, "lastYear": 10500, "locked": false }
+  ],
+  "weeklyCostSeries": [548, 552, 560, 555, 571, 596, 588, 612, 604, 631, 648, 663],
+  "substitutions": [
+    { "from": "대파", "to": "쪽파", "group": "엽채류", "reason": "국거리·고명 용도 동일 · 이번 주 kg당 최저가", "toPrice": 2350 },
+    { "from": "애호박", "to": "주키니(돼지호박)", "group": "과채류", "reason": "볶음 용도 동일 · 호박류 · 상대적 저가", "toPrice": 1900 }
+  ]
+}

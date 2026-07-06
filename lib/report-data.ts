@@ -10,19 +10,14 @@
  *    이 파일만 교체하면 화면은 그대로 동작한다 — "분석과 제작이 한 파이프라인".
  */
 
-export const meal = {
-  school: "서울 ○○중학교",
-  week: "2026년 6월 4주차",
-  date: "2026-06-22 ~ 06-26",
-  // 표준 식단 1식 구성(밥·국·주찬·부찬·김치)
-  menu: [
-    { role: "밥", name: "기장밥" },
-    { role: "국", name: "배추된장국" },
-    { role: "주찬", name: "감자돈육조림" },
-    { role: "부찬", name: "애호박볶음" },
-    { role: "김치", name: "배추김치" },
-  ],
-};
+// ✅ 원천 데이터는 report-seed.json 한 곳에서 읽는다(계산 로직은 이 파일 유지).
+//    실측 전환: analysis/build_seed.py 실행 → report-seed.json 갱신 → 끝.
+import seed from "./report-seed.json";
+
+export const seedMeta = seed.meta as { source: string; note: string; scope: string };
+
+/** 표준 식단 1식(밥·국·주찬·부찬·김치) */
+export const meal = seed.meal;
 
 /** NEIS 급식식단 연동 데모용 학교 목록(목업). 실제로는 NEIS 학교검색 API로 대체. */
 export type School = {
@@ -63,23 +58,13 @@ export type Ingredient = {
 };
 
 /** 농산(청과) 식재료만 — 축·수산·가공은 스코프 외로 별도 집계 */
-export const ingredients: Ingredient[] = [
-  { name: "배추", item: "배추 · 특", usedIn: "배추김치·배추된장국", grams: 72, waste: 0.08, price: 1850, prevWeek: 1380, lastYear: 1200, locked: true },
-  { name: "감자", item: "감자 · 수미", usedIn: "감자돈육조림", grams: 90, waste: 0.07, price: 2100, prevWeek: 2050, lastYear: 1700, locked: true },
-  { name: "애호박", item: "호박 · 애호박", usedIn: "애호박볶음", grams: 45, waste: 0.04, price: 2600, prevWeek: 2380, lastYear: 1950 },
-  { name: "양파", item: "양파 · 특", usedIn: "감자돈육조림", grams: 40, waste: 0.06, price: 1300, prevWeek: 1280, lastYear: 1150 },
-  { name: "대파", item: "대파 · 특", usedIn: "배추된장국·조림", grams: 12, waste: 0.05, price: 4200, prevWeek: 3050, lastYear: 2800 },
-  { name: "무", item: "무 · 특", usedIn: "배추김치", grams: 25, waste: 0.1, price: 1100, prevWeek: 1050, lastYear: 980 },
-  { name: "고춧가루", item: "건고추(분말)", usedIn: "배추김치", grams: 6, waste: 0, price: 12000, prevWeek: 11800, lastYear: 10500 },
-];
+export const ingredients: Ingredient[] = seed.ingredients as Ingredient[];
 
 /** 스코프 외(참고 표기용) — 가락 청과 경매 데이터 밖 */
-export const outOfScope = ["돼지고기(축산)", "된장·간장(가공)", "쌀·기장(양곡)"];
+export const outOfScope: string[] = seed.outOfScope;
 
-/** 최근 12주 농산 1식 원가 추이(원) — 히어로 스파크라인 & ■1 산출용 */
-export const weeklyCostSeries = [
-  548, 552, 560, 555, 571, 596, 588, 612, 604, 631, 648, 663,
-];
+/** 최근 12주(또는 월별) 농산 1식 원가 추이(원) — 히어로 스파크라인 & ■1 산출용 */
+export const weeklyCostSeries: number[] = seed.weeklyCostSeries;
 
 // ── 파생 계산 ────────────────────────────────────────────────
 export function contribution(ing: Ingredient) {
@@ -123,22 +108,7 @@ export type Substitution = {
   toPrice: number; // 후보 kg당 단가
 };
 
-export const substitutions: Substitution[] = [
-  {
-    from: "대파",
-    to: "쪽파",
-    group: "엽채류",
-    reason: "국거리·고명 용도 동일 · 이번 주 kg당 최저가",
-    toPrice: 2350,
-  },
-  {
-    from: "애호박",
-    to: "주키니(돼지호박)",
-    group: "과채류",
-    reason: "볶음 용도 동일 · 호박류 · 상대적 저가",
-    toPrice: 1900,
-  },
-];
+export const substitutions: Substitution[] = seed.substitutions as Substitution[];
 
 /** 대체 대상 식재료 + 현재단가 조회 */
 export function subTarget(sub: Substitution) {
