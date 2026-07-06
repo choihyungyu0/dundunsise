@@ -44,3 +44,6 @@ next-env.d.ts
 __pycache__/
 *.pyc
 analysis/sample_data12.csv
+
+# 실측 프리뷰(재생성 가능한 스크래치)
+lib/report-seed.real-preview.json

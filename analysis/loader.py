@@ -93,6 +93,18 @@ def _api_call(s_date, bubin_code, pummok=None, pagesize=1000, pageidx=1):
         rows = data
     return [_from_api_row(r) for r in rows]
 
+def api_day_corp(s_date, bubin_code, pummok=None, pagesize=10000, max_pages=20):
+    """하루×한 법인 전량 — pagesize 한도 초과 시 pageidx 페이지네이션으로 끝까지.
+    실측: 큰 pagesize(10000)를 서버가 수용하므로 대개 1페이지, 안전 루프만 둔다."""
+    rows = []
+    for idx in range(1, max_pages + 1):
+        page = _api_call(s_date, bubin_code, pummok, pagesize=pagesize, pageidx=idx)
+        rows += page
+        if len(page) < pagesize:
+            break
+    return rows
+
+
 def fetch_range(start:date, end:date, corp_codes=None, pummok=None,
                 cache_dir="cache", delay=0.3):
     """
@@ -111,7 +123,7 @@ def fetch_range(start:date, end:date, corp_codes=None, pummok=None,
             if os.path.exists(ck):
                 out += json.load(open(ck, encoding="utf-8")); continue
             try:
-                rows = _api_call(ymd, code, pummok)
+                rows = api_day_corp(ymd, code, pummok)
                 json.dump(rows, open(ck,"w",encoding="utf-8"), ensure_ascii=False)
                 out += rows
                 time.sleep(delay)
