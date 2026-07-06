@@ -59,7 +59,7 @@ export default function AdminPage() {
             <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
             든든시세 <span className="font-normal text-background/60">· 관리자</span>
           </span>
-          <nav className="flex items-center gap-4 text-sm text-background/70">
+          <nav className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm text-background/70">
             <Link href="/report" className="hover:text-background">원가 리포트</Link>
             <Link href="/prices" className="hover:text-background">시세</Link>
             <span className="font-medium text-background">모니터링</span>

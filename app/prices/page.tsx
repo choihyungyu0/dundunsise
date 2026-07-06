@@ -35,7 +35,7 @@ export default function PricesPage() {
             <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
             든든시세
           </Link>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
             <Link href="/select" className="text-muted-foreground hover:text-foreground">식단</Link>
             <Link href="/report" className="text-muted-foreground hover:text-foreground">원가 리포트</Link>
             <span className="font-medium">시세</span>

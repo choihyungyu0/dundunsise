@@ -63,7 +63,7 @@ export default function ReportPage() {
             <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
             든든시세
           </Link>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
             <Link href="/select" className="text-muted-foreground hover:text-foreground">식단</Link>
             <span className="font-medium">원가 리포트</span>
             <Link href="/prices" className="text-muted-foreground hover:text-foreground">시세</Link>
@@ -106,7 +106,7 @@ export default function ReportPage() {
                   <span className="kicker text-muted-foreground">
                     농산 1식 원가 · {meal.date}
                   </span>
-                  <div className="mt-3 flex items-end gap-4">
+                  <div className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2">
                     <span className="display tnum leading-none text-[clamp(3.5rem,9vw,7rem)]">
                       {won(cost)}
                     </span>
