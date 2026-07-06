@@ -24,6 +24,32 @@ export const meal = {
   ],
 };
 
+/** NEIS 급식식단 연동 데모용 학교 목록(목업). 실제로는 NEIS 학교검색 API로 대체. */
+export type School = {
+  id: string;
+  name: string;
+  district: "강남" | "강북";
+  level: "초" | "중" | "고";
+  neis: string; // NEIS 표준학교코드(목업)
+};
+
+export const schools: School[] = [
+  { id: "gn-e", name: "서울대곡초등학교", district: "강남", level: "초", neis: "B10-7010001" },
+  { id: "gn-m", name: "서울대치중학교", district: "강남", level: "중", neis: "B10-7010045" },
+  { id: "gn-h", name: "서울양재고등학교", district: "강남", level: "고", neis: "B10-7010112" },
+  { id: "gb-e", name: "서울수유초등학교", district: "강북", level: "초", neis: "B10-7020008" },
+  { id: "gb-m", name: "서울미아중학교", district: "강북", level: "중", neis: "B10-7020039" },
+  { id: "gb-h", name: "서울번동고등학교", district: "강북", level: "고", neis: "B10-7020087" },
+];
+
+/** 최근 급식 주차(목업). 실제로는 NEIS 급식식단정보 API 기간 조회. */
+export const weeks = [
+  "2026년 7월 1주차",
+  "2026년 6월 4주차",
+  "2026년 6월 3주차",
+  "2026년 6월 2주차",
+];
+
 export type Ingredient = {
   name: string; // 식재료
   item: string; // 가락 품목(·품종)

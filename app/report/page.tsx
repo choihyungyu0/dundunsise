@@ -61,9 +61,12 @@ export default function ReportPage() {
             <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
             든든시세
           </Link>
-          <span className="kicker hidden text-muted-foreground sm:block">
-            식단 원가 리포트 · 프로토타입
-          </span>
+          <Link
+            href="/select"
+            className="kicker text-muted-foreground transition hover:text-foreground"
+          >
+            ← 다른 학교·식단
+          </Link>
         </div>
       </header>
 

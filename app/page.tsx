@@ -64,7 +64,7 @@ export default function Home() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Magnetic>
                 <Button asChild size="lg" className="rounded-full px-8">
-                  <Link href="/report">식단 원가 미리보기</Link>
+                  <Link href="/select">식단 원가 미리보기</Link>
                 </Button>
               </Magnetic>
               <Button variant="ghost" size="lg" className="rounded-full">
