@@ -130,6 +130,41 @@ export function substitutionSaving() {
   return before - after;
 }
 
+// ── 24개월 시세 추이 (시세 조회 화면) ──────────────────────
+/** 2024.07 ~ 2026.06, 24개월 라벨 */
+export const months = Array.from({ length: 24 }, (_, i) => {
+  const m = ((6 + i) % 12) + 1; // 7월 시작
+  const y = 24 + Math.floor((6 + i) / 12);
+  return `${y}.${String(m).padStart(2, "0")}`;
+});
+
+/** 2025년 여름(폭염) 구간 인덱스 — 2025.07~08 = i 12,13 */
+export const heatwaveIdx = [12, 13];
+
+/**
+ * 품목별 24개월 월별 대표단가(원/kg) — 결정론적 생성(목업).
+ * 전년동월단가→현재단가 추세 + 계절 진폭 + 2025 폭염 급등을 합성.
+ * Math.random 미사용(서버·클라 하이드레이션 일치). 실측 시 이 함수만 교체.
+ */
+export function priceSeries(ing: Ingredient): number[] {
+  const start = ing.lastYear * 0.92;
+  const end = ing.price;
+  const vol = Math.min(0.5, Math.abs(end - start) / start); // 품목 변동성
+  return months.map((_, i) => {
+    const t = i / 23;
+    const trend = start + (end - start) * t;
+    const season = Math.sin((i / 12) * 2 * Math.PI + ing.name.length) * trend * 0.05;
+    const heat = heatwaveIdx.includes(i) ? trend * vol * 0.9 : 0;
+    return Math.round((trend + season + heat) / 10) * 10;
+  });
+}
+
+export function seriesStats(data: number[]) {
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  return { min, max, minIdx: data.indexOf(min), maxIdx: data.indexOf(max) };
+}
+
 export function pct(a: number, b: number) {
   return ((a - b) / b) * 100;
 }

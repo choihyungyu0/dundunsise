@@ -61,12 +61,11 @@ export default function ReportPage() {
             <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
             든든시세
           </Link>
-          <Link
-            href="/select"
-            className="kicker text-muted-foreground transition hover:text-foreground"
-          >
-            ← 다른 학교·식단
-          </Link>
+          <nav className="flex items-center gap-4 text-sm">
+            <Link href="/select" className="text-muted-foreground hover:text-foreground">식단</Link>
+            <span className="font-medium">원가 리포트</span>
+            <Link href="/prices" className="text-muted-foreground hover:text-foreground">시세</Link>
+          </nav>
         </div>
       </header>
 
