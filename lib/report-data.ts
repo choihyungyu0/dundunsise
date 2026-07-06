@@ -66,7 +66,7 @@ export type Ingredient = {
 export const ingredients: Ingredient[] = [
   { name: "배추", item: "배추 · 특", usedIn: "배추김치·배추된장국", grams: 72, waste: 0.08, price: 1850, prevWeek: 1380, lastYear: 1200, locked: true },
   { name: "감자", item: "감자 · 수미", usedIn: "감자돈육조림", grams: 90, waste: 0.07, price: 2100, prevWeek: 2050, lastYear: 1700, locked: true },
-  { name: "애호박", item: "호박 · 애호박", usedIn: "애호박볶음", grams: 45, waste: 0.04, price: 2600, prevWeek: 2380, lastYear: 2100 },
+  { name: "애호박", item: "호박 · 애호박", usedIn: "애호박볶음", grams: 45, waste: 0.04, price: 2600, prevWeek: 2380, lastYear: 1950 },
   { name: "양파", item: "양파 · 특", usedIn: "감자돈육조림", grams: 40, waste: 0.06, price: 1300, prevWeek: 1280, lastYear: 1150 },
   { name: "대파", item: "대파 · 특", usedIn: "배추된장국·조림", grams: 12, waste: 0.05, price: 4200, prevWeek: 3050, lastYear: 2800 },
   { name: "무", item: "무 · 특", usedIn: "배추김치", grams: 25, waste: 0.1, price: 1100, prevWeek: 1050, lastYear: 980 },
@@ -113,21 +113,47 @@ export function isSurge(ing: Ingredient) {
 
 /**
  * 대체 시나리오(■2·■3) — 급등·비잠금 품목을 같은 식품군·용도의 최저가 후보로 교체.
- * 데모: 대파(급등, 비잠금) → 쪽파로 국거리/고명 용도 대체.
+ * 잠금 재료(배추·감자)는 제외. 급등한 비잠금 품목을 복수로 대체한다.
  */
-export const substitution = {
-  from: "대파",
-  to: "쪽파",
-  reason: "국거리·고명 용도 동일 · 엽채류 · 이번 주 kg당 최저가",
-  fromPrice: 4200,
-  toPrice: 2350,
+export type Substitution = {
+  from: string; // 대체 대상(급등 식재료)
+  to: string; // 대체 후보
+  group: string; // 식품군
+  reason: string;
+  toPrice: number; // 후보 kg당 단가
 };
 
+export const substitutions: Substitution[] = [
+  {
+    from: "대파",
+    to: "쪽파",
+    group: "엽채류",
+    reason: "국거리·고명 용도 동일 · 이번 주 kg당 최저가",
+    toPrice: 2350,
+  },
+  {
+    from: "애호박",
+    to: "주키니(돼지호박)",
+    group: "과채류",
+    reason: "볶음 용도 동일 · 호박류 · 상대적 저가",
+    toPrice: 1900,
+  },
+];
+
+/** 대체 대상 식재료 + 현재단가 조회 */
+export function subTarget(sub: Substitution) {
+  return ingredients.find((i) => i.name === sub.from)!;
+}
+
+/** 개별 대체 절감액(원/1식) */
+export function subSaving(sub: Substitution) {
+  const ing = subTarget(sub);
+  return contributionAt(ing, ing.price) - contributionAt(ing, sub.toPrice);
+}
+
+/** 총 절감 여지(원/1식) = 모든 대체의 합 */
 export function substitutionSaving() {
-  const ing = ingredients.find((i) => i.name === substitution.from)!;
-  const before = contributionAt(ing, substitution.fromPrice);
-  const after = contributionAt(ing, substitution.toPrice);
-  return before - after;
+  return substitutions.reduce((s, sub) => s + subSaving(sub), 0);
 }
 
 // ── 24개월 시세 추이 (시세 조회 화면) ──────────────────────

@@ -14,7 +14,9 @@ import {
   mealCostLastYear,
   maxSwingPct,
   isSurge,
-  substitution,
+  substitutions,
+  subTarget,
+  subSaving,
   substitutionSaving,
   pct,
   won,
@@ -273,36 +275,58 @@ export default function ReportPage() {
         <section className="px-6 py-10 lg:px-10">
           <div className="mx-auto max-w-[100rem]">
             <Reveal>
-              <div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-3">
-                <div className="flex flex-col justify-center gap-2 bg-background p-8 lg:p-10">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
                   <span className="kicker text-brand">대체 추천</span>
-                  <h2 className="text-2xl font-bold tracking-tight">
-                    {substitution.from} → {substitution.to}
+                  <h2 className="mt-2 text-2xl font-bold tracking-tight">
+                    급등 품목을 바꾸면 얼마나 아낄까
                   </h2>
-                  <p className="text-sm text-muted-foreground">{substitution.reason}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    잠금 재료(배추·감자)는 제외 · 영양·용도 유사 후보만 제안
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    잠금 재료(배추·감자)는 제외 · 영양·용도 유사 후보만 제안 · 채택률 미가정
                   </p>
                 </div>
-                <div className="flex flex-col justify-center gap-1 bg-background p-8 lg:p-10">
-                  <span className="kicker text-muted-foreground">단가 비교</span>
-                  <span className="tnum text-muted-foreground line-through">
-                    {won(substitution.fromPrice)}/kg
-                  </span>
-                  <span className="tnum text-2xl font-bold">
-                    {won(substitution.toPrice)}/kg
-                  </span>
-                </div>
-                <div className="flex flex-col justify-center gap-1 bg-background p-8 lg:p-10">
-                  <span className="kicker text-muted-foreground">1식당 절감 여지</span>
-                  <div className="flex items-center gap-2">
+                <div className="text-right">
+                  <span className="kicker text-muted-foreground">1식당 총 절감 여지</span>
+                  <div className="flex items-center justify-end gap-2">
                     <span className="display tnum text-4xl text-emerald-600">{won(saving)}</span>
                     <DeltaBadge value={-pct(saving, cost)} invert />
                   </div>
-                  <span className="text-xs text-muted-foreground">
-                    영양 기준 유지 · 채택률 미가정(절감 ‘여지’)
-                  </span>
                 </div>
+              </div>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {substitutions.map((sub) => {
+                  const ing = subTarget(sub);
+                  return (
+                    <div
+                      key={sub.from}
+                      className="flex items-center justify-between gap-4 rounded-2xl border border-border p-6"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold">{sub.from}</span>
+                          <span className="text-muted-foreground">→</span>
+                          <span className="font-semibold text-brand">{sub.to}</span>
+                          <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-muted-foreground">
+                            {sub.group}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-muted-foreground">{sub.reason}</p>
+                        <p className="mt-2 text-sm tnum text-muted-foreground">
+                          <span className="line-through">{won(ing.price)}</span> →{" "}
+                          <span className="text-foreground">{won(sub.toPrice)}</span>/kg
+                        </p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <span className="block text-xs text-muted-foreground">절감</span>
+                        <span className="display tnum text-2xl text-emerald-600">
+                          {won(subSaving(sub))}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </Reveal>
           </div>
