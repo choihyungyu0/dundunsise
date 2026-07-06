@@ -86,8 +86,11 @@ def _api_call(s_date, bubin_code, pummok=None, pagesize=1000, pageidx=1):
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read().decode("utf-8", "replace")
     data = json.loads(raw)
-    # 응답 구조는 실호출로 확인 후 조정 (보통 {"list":[...]} 또는 배열)
-    rows = data.get("list", data) if isinstance(data, dict) else data
+    # 실호출 확인(2024-09-02): 응답은 {"resultData":[...]} 구조.
+    if isinstance(data, dict):
+        rows = data.get("resultData", data.get("list", []))
+    else:
+        rows = data
     return [_from_api_row(r) for r in rows]
 
 def fetch_range(start:date, end:date, corp_codes=None, pummok=None,

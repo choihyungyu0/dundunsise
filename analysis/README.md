@@ -31,21 +31,20 @@ python build_seed.py --data sample_records.example.csv --mapping mapping_templat
 ```
 → 품목 대표가·1식 원가·■1 요약 출력. `--dry` 빼면 `../lib/report-seed.json` 기록.
 
-## 2. 24개월 수집 (로컬 전용 · 이 저장소/샌드박스에선 실행 안 함)
+## 2. 24개월 수집 (로컬 전용)
 
-가락 API는 **하루씩** 조회 → 24개월×6법인 ≈ 4,380회. 캐시로 중단·재개 안전.
-서버 보호·속도를 위해 **품목별로 좁혀** 돌리는 걸 권장(설계서 §1):
+가락 API는 **하루씩** 조회 → 품목수×730일×6법인. 캐시로 중단·재개 안전.
+수집 범위 = 매핑의 가락품목명. 한 명령으로:
 
-```python
-from datetime import date
-import loader
-# 청과 16종을 품목별로 (배추·무·시금치·양배추·대파·애호박 …)
-for pummok in ["배추","무","대파","애호박","양파","감자","시금치","양배추"]:
-    loader.fetch_range(date(2024,7,1), date(2026,6,30), pummok=pummok)  # cache/ 에 축적
+```bash
+python run_collect.py --mapping mapping.csv --build   # 수집 → report-seed.json 까지
 ```
 
-**첫 실행 주의:** 응답 JSON 구조를 한 번 확인하고, `{"list":[...]}`가 아니면
-`loader._api_call`의 `data.get("list", data)` 한 줄만 맞춘다.
+품목별로 나눠 호출하고 `cache/` 에 축적한다(중단해도 재개). `--build` 를 빼면 수집만.
+
+**응답 구조(실호출 2024-09-02 확인):** `{"resultData":[...]}`. loader 는 이미 이 구조로
+파싱하도록 반영됨(`data.get("resultData", …)`). 필드 `PUMMOK/PUMJONG/UUN/DDD/PPRICE/
+QTY/SSANGI/CORP_NM/ADJ_DT` 표준 스키마 매핑 검증 완료.
 
 ## 3. 실측 전환 (한 줄)
 
