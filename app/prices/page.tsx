@@ -39,6 +39,7 @@ export default function PricesPage() {
             <Link href="/select" className="text-muted-foreground hover:text-foreground">식단</Link>
             <Link href="/report" className="text-muted-foreground hover:text-foreground">원가 리포트</Link>
             <span className="font-medium">시세</span>
+            <Link href="/admin" className="text-muted-foreground hover:text-foreground">관리자</Link>
           </nav>
         </div>
       </header>

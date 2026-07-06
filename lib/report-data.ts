@@ -165,6 +165,36 @@ export function seriesStats(data: number[]) {
   return { min, max, minIdx: data.indexOf(min), maxIdx: data.indexOf(max) };
 }
 
+// ── 관리자 모니터링 (센터·공사) ─────────────────────────────
+/** 제안서 근거 수치 — 서울친환경유통센터 소관 규모 */
+export const CENTER = {
+  facilities: 3130, // 급식시설 수
+  schools: 1095, // 이용 학교 수(서울 급식학교의 81%)
+  dailyTons: 134, // 일 공급량(톤)
+};
+
+/** 표준 바스켓 내 품목 취급 비중(제공량 기준) */
+export function basketShare(ing: Ingredient) {
+  const total = ingredients.reduce((s, i) => s + i.grams, 0);
+  return ing.grams / total;
+}
+
+/**
+ * 원가압력지수 = 취급 비중 × 전년동월 상승률(%).
+ * "많이 쓰는데 많이 오른" 품목 = 센터가 가장 주목할 곳. 값이 클수록 압력↑.
+ */
+export function pressureIndex(ing: Ingredient) {
+  return basketShare(ing) * pct(ing.price, ing.lastYear);
+}
+
+/** 학교급·지역별 농산 1식 원가(목업) — 분포 시각화용 */
+export function schoolMealCost(level: School["level"], district: School["district"]) {
+  const base = mealCost();
+  const lv = level === "초" ? 0.9 : level === "중" ? 1.0 : 1.12;
+  const dt = district === "강남" ? 1.03 : 0.98;
+  return base * lv * dt;
+}
+
 export function pct(a: number, b: number) {
   return ((a - b) / b) * 100;
 }

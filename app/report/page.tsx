@@ -65,6 +65,7 @@ export default function ReportPage() {
             <Link href="/select" className="text-muted-foreground hover:text-foreground">식단</Link>
             <span className="font-medium">원가 리포트</span>
             <Link href="/prices" className="text-muted-foreground hover:text-foreground">시세</Link>
+            <Link href="/admin" className="text-muted-foreground hover:text-foreground">관리자</Link>
           </nav>
         </div>
       </header>
