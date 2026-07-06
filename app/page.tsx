@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Section, SectionHeader } from "@/components/site/section";
 import { Reveal, RevealLines } from "@/components/site/reveal";
 import { Magnetic } from "@/components/site/magnetic";
@@ -62,8 +63,8 @@ export default function Home() {
           <Reveal delay={0.3}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Magnetic>
-                <Button size="lg" className="rounded-full px-8">
-                  식단 원가 미리보기
+                <Button asChild size="lg" className="rounded-full px-8">
+                  <Link href="/report">식단 원가 미리보기</Link>
                 </Button>
               </Magnetic>
               <Button variant="ghost" size="lg" className="rounded-full">
