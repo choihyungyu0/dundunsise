@@ -54,7 +54,12 @@ export function Preloader() {
         }, 250);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // 안전장치: 백그라운드 탭 등에서 rAF가 멈춰도 커튼이 무조건 걷히도록 최대 대기 후 강제 완료.
+    const failsafe = window.setTimeout(() => setDone(true), DURATION + 1500);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(failsafe);
+    };
   }, [reduce, skip]);
 
   // lock native scroll while the curtain is up, restore when it lifts

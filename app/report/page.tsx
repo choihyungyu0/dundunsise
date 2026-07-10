@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Reveal, RevealLines } from "@/components/site/reveal";
 import { Sparkline } from "@/components/site/sparkline";
 import { Cursor } from "@/components/site/cursor";
+import { DataBadge } from "@/components/site/provenance";
+import { LimitsModal } from "@/components/site/limits-modal";
 import {
   meal,
   ingredients,
@@ -59,10 +61,13 @@ export default function ReportPage() {
       {/* ── 상단 네비 ─────────────────────────────── */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-[100rem] items-center justify-between px-6 py-4 lg:px-10">
-          <Link href="/" className="flex items-center gap-2 text-sm font-semibold">
-            <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
-            든든시세
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-2 text-sm font-semibold">
+              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
+              든든시세
+            </Link>
+            <DataBadge className="hidden md:inline-flex" />
+          </div>
           <nav className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
             <Link href="/select" className="text-muted-foreground hover:text-foreground">식단</Link>
             <span className="font-medium">원가 리포트</span>
@@ -344,6 +349,9 @@ export default function ReportPage() {
               ※ 현재 화면은 프로토타입 시드(목업) 데이터입니다. 실제 백테스트 산출 테이블로
               교체하면 동일 화면이 실측치로 동작합니다. 상세 방법론은 별첨 분석 보고서 참조.
             </p>
+            <div className="mt-3">
+              <LimitsModal />
+            </div>
           </div>
         </footer>
       </main>
