@@ -4,6 +4,8 @@ import { Reveal, RevealLines } from "@/components/site/reveal";
 import { Magnetic } from "@/components/site/magnetic";
 import { Cursor } from "@/components/site/cursor";
 import { Sparkline } from "@/components/site/sparkline";
+import { DataBadge, SourceNote } from "@/components/site/provenance";
+import { LimitsModal } from "@/components/site/limits-modal";
 import { Button } from "@/components/ui/button";
 import {
   mealCost,
@@ -59,7 +61,7 @@ export default function Home() {
   const surges = ingredients.filter(isSurge).length;
 
   const stats = [
-    { value: `${swing.toFixed(0)}%`, label: "표준 식단 원가 최대 변동", sub: "24개월 백테스트" },
+    { value: `${swing.toFixed(0)}%`, label: "표준 식단 원가 최대 변동", sub: "최근 12주 추이" },
     { value: won(saving), label: "1식당 절감 여지", sub: "채택률 미가정" },
     { value: CENTER.facilities.toLocaleString("ko-KR"), label: "대상 급식시설", sub: "서울친환경유통센터" },
     { value: `${surges}건`, label: "이번 주 급등 품목", sub: "전년비 +30%↑" },
@@ -72,7 +74,10 @@ export default function Home() {
         {/* ── Hero ─────────────────────────────────────────── */}
         <Section className="flex min-h-[86vh] flex-col justify-center">
           <Reveal>
-            <span className="kicker text-brand">가락시장 시세 × 학교급식</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="kicker text-brand">가락시장 시세 × 학교급식</span>
+              <DataBadge />
+            </div>
           </Reveal>
           <RevealLines
             as="h1"
@@ -112,6 +117,9 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </Reveal>
+          <Reveal delay={0.45}>
+            <SourceNote className="mt-4" />
           </Reveal>
         </Section>
 
@@ -194,24 +202,39 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* ── 화면 둘러보기 ────────────────────────────────── */}
+        {/* ── 90초 둘러보기 ────────────────────────────────── */}
         <Section className="border-t border-border">
-          <SectionHeader kicker="Prototype" title="화면 둘러보기" />
+          <SectionHeader
+            kicker="90초 둘러보기"
+            title="90초로 핵심만"
+            description={`가장 강한 증거는 ‘원가 리포트’입니다 — 급등 품목을 대체해 1식 ${won(saving)} 절감 여지를 먼저 확인하세요.`}
+          />
           <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {SCREENS.map((s) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                data-cursor
-                className="group flex flex-col gap-1 bg-background p-8 transition hover:bg-secondary/40"
-              >
-                <span className="text-lg font-bold tracking-tight">{s.label}</span>
-                <span className="text-sm text-muted-foreground">{s.desc}</span>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium">
-                  열기 <span className="transition-transform group-hover:translate-x-1">→</span>
-                </span>
-              </Link>
-            ))}
+            {SCREENS.map((s, i) => {
+              const isKey = s.href === "/report";
+              return (
+                <Link
+                  key={s.href}
+                  href={s.href}
+                  data-cursor
+                  className="group flex flex-col gap-1 bg-background p-8 transition hover:bg-secondary/40"
+                >
+                  <span className="kicker text-muted-foreground">{`0${i + 1}`}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-2 text-lg font-bold tracking-tight">
+                    {s.label}
+                    {isKey && (
+                      <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold text-brand">
+                        핵심 증거
+                      </span>
+                    )}
+                  </span>
+                  <span className="text-sm text-muted-foreground">{s.desc}</span>
+                  <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium">
+                    열기 <span className="transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </Section>
 
@@ -230,6 +253,9 @@ export default function Home() {
               분석 범위는 농산(청과) 한정 · 절감 여지는 채택률 미가정 참고치 ·
               현재 데이터는 프로토타입 시드(목업)
             </p>
+            <div className="mt-3">
+              <LimitsModal />
+            </div>
           </div>
         </footer>
       </main>

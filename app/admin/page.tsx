@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/site/reveal";
 import { Sparkline } from "@/components/site/sparkline";
+import { DataBadge } from "@/components/site/provenance";
 import {
   ingredients,
   weeklyCostSeries,
@@ -76,6 +77,9 @@ export default function AdminPage() {
           <p className="mt-2 text-muted-foreground">
             소관 급식시설의 표준 식단 원가와 품목 시세를 한 화면에서 감시합니다. (프로토타입 목업)
           </p>
+          <div className="mt-3">
+            <DataBadge />
+          </div>
 
           {/* ── KPI ─────────────────────────────── */}
           <Reveal>

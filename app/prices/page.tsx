@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Cursor } from "@/components/site/cursor";
 import { PriceChart } from "@/components/site/price-chart";
+import { DataBadge } from "@/components/site/provenance";
 import {
   ingredients,
   months,
@@ -31,10 +32,13 @@ export default function PricesPage() {
       <Cursor />
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-[100rem] items-center justify-between px-6 py-4 lg:px-10">
-          <Link href="/" className="flex items-center gap-2 text-sm font-semibold">
-            <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
-            든든시세
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-2 text-sm font-semibold">
+              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-brand" />
+              든든시세
+            </Link>
+            <DataBadge className="hidden md:inline-flex" />
+          </div>
           <nav className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
             <Link href="/select" className="text-muted-foreground hover:text-foreground">식단</Link>
             <Link href="/report" className="text-muted-foreground hover:text-foreground">원가 리포트</Link>
