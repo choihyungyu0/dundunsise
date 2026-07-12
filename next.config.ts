@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/simulate", destination: "/select", permanent: false },
       { source: "/simulate/result", destination: "/report", permanent: false },
-      { source: "/substitute", destination: "/report", permanent: false }, // 대체추천 = /report 내 섹션
+      // /substitute — 대체 추천 전용 페이지 신설(시안 5장)로 리다이렉트 제거
       { source: "/trend", destination: "/prices", permanent: false },
       { source: "/trend/:item*", destination: "/prices", permanent: false }, // /trend/{item} 동적 경로
       { source: "/guide", destination: "/", permanent: false }, // 이용안내 전용화면 미구현 → 홈(각주 고지)

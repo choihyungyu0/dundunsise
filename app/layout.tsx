@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./devices.css"; // vendored (Devices.css v0.2.0, MIT) — no runtime dep
-import { SmoothScroll } from "@/components/site/smooth-scroll";
 import localFont from "next/font/local";
-import { Preloader } from "@/components/site/preloader";
-import { ScrollProgress } from "@/components/site/scroll-progress";
 
 // Self-hosted Pretendard Variable (OFL) — body / UI · 사이트 전역 단일 폰트.
 const pretendard = localFont({
@@ -41,10 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={pretendard.variable}
-    >
+    <html lang="ko" className={pretendard.variable}>
       <body className="antialiased">
         <a
           href="#main"
@@ -52,11 +45,7 @@ export default function RootLayout({
         >
           본문으로 건너뛰기
         </a>
-        <SmoothScroll>
-          <Preloader />
-          {children}
-        </SmoothScroll>
-        <ScrollProgress />
+        {children}
       </body>
     </html>
   );
