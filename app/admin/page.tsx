@@ -21,6 +21,7 @@ import {
 import { TopNav } from "@/components/site/top-nav";
 import { MobileTabbar } from "@/components/site/mobile-tabbar";
 import { TrendChart, Spark } from "@/components/site/charts";
+import { SeoulMap } from "@/components/site/seoul-map";
 
 /**
  * 관리자 모니터 대시보드 — 디자인 시안 p38 구현.
@@ -50,15 +51,6 @@ const CENTER_STATUS = [
   { icon: "/design/adm-school.png", label: "이용 학교 수", value: "1,095", unit: "개교", extra: "(81%)" },
   { icon: "/design/adm-facility.png", label: "급식 시설 수", value: "3,130", unit: "개소" },
   { icon: "/design/adm-supply.png", label: "일 평균 공급량", value: "134", unit: "톤" },
-];
-
-/* ── 지도 범례 (진초록 → 연그린) ───────────────── */
-const MAP_LEGEND = [
-  { color: "#2F8A50", range: "500 - 520" },
-  { color: "#5BA878", range: "480 - 499" },
-  { color: "#8CC4A2", range: "460 - 479" },
-  { color: "#BBDCC7", range: "440 - 459" },
-  { color: "#DCEEE2", range: "420 - 439" },
 ];
 
 /* ── 급등 품목 TOP 5 ───────────────────────────── */
@@ -342,30 +334,9 @@ export default function AdminPage() {
               >
                 <SelectPill label="원/식" />
               </CardHead>
-              {/* 지도는 카드 폭 전체, 범례는 우측 오버레이 (시안 p38) */}
-              <div className="relative mt-4">
-                <Image
-                  src="/design/seoul-map.png"
-                  alt="서울 구별 1식 평균 원가 지도"
-                  width={736}
-                  height={620}
-                  className="h-auto w-full object-contain"
-                />
-                <div className="absolute right-0 top-1/2 -translate-y-1/2 rounded-lg bg-white/80 p-1.5 backdrop-blur-[2px]">
-                  <p className="text-[11px] text-muted-foreground">(원/식)</p>
-                  <ul className="mt-1.5 flex flex-col gap-1.5">
-                    {MAP_LEGEND.map((l) => (
-                      <li key={l.range} className="flex items-center gap-2">
-                        <span
-                          aria-hidden
-                          className="size-3.5 rounded-[4px]"
-                          style={{ backgroundColor: l.color }}
-                        />
-                        <span className="tnum text-[11px] text-foreground/70">{l.range}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {/* 실제 자치구 경계 벡터 지도 (호버 툴팁·범례 내장, 시안 p38) */}
+              <div className="mt-4">
+                <SeoulMap />
               </div>
             </div>
 
